@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack | Student Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo-details">
+      <i class='bx bxs-graduation'></i>
+      <span class="logo_name">EduTrack</span>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a href="#" class="nav-link active" data-page="dashboard" data-tip="Dashboard">
+          <i class='bx bx-grid-alt'></i>
+          <span class="link_name">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-page="courses" data-tip="My Courses">
+          <i class='bx bx-book-open'></i>
+          <span class="link_name">My Courses</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-page="results" data-tip="Exam Results">
+          <i class='bx bx-spreadsheet'></i>
+          <span class="link_name">Exam Results</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-page="schedule" data-tip="Schedule">
+          <i class='bx bx-calendar'></i>
+          <span class="link_name">Schedule</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-page="profile" data-tip="Profile">
+          <i class='bx bx-user'></i>
+          <span class="link_name">Profile</span>
+        </a>
+      </li>
+      <li class="log_out">
+        <a href="#" id="logoutBtn" data-tip="Log Out">
+          <i class='bx bx-log-out'></i>
+          <span class="link_name">Log out</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ===== MAIN SECTION ===== -->
+  <main class="main-section" id="mainSection">
+
+    <!-- TOP NAV -->
+    <nav class="top-nav">
+      <div class="sidebar-button">
+        <i class='bx bx-menu sidebarBtn' id="toggleBtn"></i>
+        <span class="dashboard" id="pageTitle">Student Dashboard</span>
+      </div>
+      <div class="profile-details" id="profileNavBtn">
+        <img src="https://ui-avatars.com/api/?name=John+Doe&background=6c63ff&color=fff" alt="User"/>
+        <span class="admin_name">John Doe</span>
+      </div>
+    </nav>
+
+    <!-- ===================== DASHBOARD PAGE ===================== -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title"><i class='bx bx-grid-alt'></i> Dashboard</div>
+        <p class="page-subtitle">Welcome back, John! Here's your academic overview.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="overview-boxes">
+        <div class="stat-box">
+          <div class="right-side">
+            <div class="box-topic">Overall GPA</div>
+            <div class="number">3.85</div>
+            <div class="indicator up"><i class='bx bx-up-arrow-alt'></i><span>Top 5% of class</span></div>
+          </div>
+          <i class='bx bx-medal cart gpa'></i>
+        </div>
+        <div class="stat-box">
+          <div class="right-side">
+            <div class="box-topic">Attendance</div>
+            <div class="number">94%</div>
+            <div class="indicator up"><i class='bx bx-check-double'></i><span>Regular</span></div>
+          </div>
+          <i class='bx bx-user-check cart att'></i>
+        </div>
+        <div class="stat-box">
+          <div class="right-side">
+            <div class="box-topic">Pending Tasks</div>
+            <div class="number" id="taskCount">04</div>
+            <div class="indicator warn"><i class='bx bx-time'></i><span>Due this week</span></div>
+          </div>
+          <i class='bx bx-list-check cart task'></i>
+        </div>
+        <div class="stat-box">
+          <div class="right-side">
+            <div class="box-topic">Credits Earned</div>
+            <div class="number">24</div>
+            <div class="indicator up"><i class='bx bx-trending-up'></i><span>On track</span></div>
+          </div>
+          <i class='bx bx-award cart credit'></i>
+        </div>
+      </div>
+
+      <!-- Grades + Tasks side by side -->
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header">
+            <span>Current Semester Grades</span>
+            <button class="btn btn-sm btn-outline" id="viewAllGrades">View All <i class='bx bx-link-external'></i></button>
+          </div>
+          <table class="grade-table">
+            <thead>
+              <tr><th>Code</th><th>Course Name</th><th>Credits</th><th>Status</th><th>Grade</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CS101</td><td>Introduction to Computing</td><td>3</td><td><span class="badge completed">Completed</span></td><td><span class="grade-letter grade-A">A</span></td></tr>
+              <tr><td>MTH202</td><td>Advanced Calculus</td><td>4</td><td><span class="badge ongoing">Ongoing</span></td><td><span class="grade-letter">—</span></td></tr>
+              <tr><td>ENG105</td><td>Technical Writing</td><td>2</td><td><span class="badge completed">Completed</span></td><td><span class="grade-letter grade-B">B+</span></td></tr>
+              <tr><td>PHY110</td><td>General Physics</td><td>3</td><td><span class="badge ongoing">Ongoing</span></td><td><span class="grade-letter">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span>Pending Tasks <span class="notif-badge" id="taskBadge">4</span></span>
+            <button class="btn btn-sm btn-outline" id="clearDoneTasks">Clear Done</button>
+          </div>
+          <div class="tasks-list" id="taskList">
+            <div class="task-item">
+              <input type="checkbox" id="t1" onchange="toggleTask(this)"/>
+              <label for="t1" class="task-label">Submit MTH202 Assignment 3</label>
+              <span class="task-due">Feb 28</span>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" id="t2" onchange="toggleTask(this)"/>
+              <label for="t2" class="task-label">PHY110 Lab Report</label>
+              <span class="task-due">Mar 1</span>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" id="t3" onchange="toggleTask(this)"/>
+              <label for="t3" class="task-label">CS101 Project Presentation</label>
+              <span class="task-due">Mar 3</span>
+            </div>
+            <div class="task-item">
+              <input type="checkbox" id="t4" onchange="toggleTask(this)"/>
+              <label for="t4" class="task-label">ENG105 Research Paper Draft</label>
+              <span class="task-due">Mar 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== MY COURSES PAGE ===================== -->
+    <div class="page" id="page-courses">
+      <div class="page-header">
+        <div class="page-title"><i class='bx bx-book-open'></i> My Courses</div>
+        <p class="page-subtitle">2024/2025 Academic Year — Semester 2</p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-banner banner-purple">💻</div>
+          <div class="course-body">
+            <div class="course-code">CS101 · 3 Credits</div>
+            <div class="course-name">Introduction to Computing</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%;background:var(--accent2)"></div></div>
+            <div class="progress-label"><span>Progress</span><span>100%</span></div>
+            <span class="badge completed" style="margin-top:12px;display:inline-block">Completed</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-banner banner-red">📐</div>
+          <div class="course-body">
+            <div class="course-code">MTH202 · 4 Credits</div>
+            <div class="course-name">Advanced Calculus</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:62%"></div></div>
+            <div class="progress-label"><span>Progress</span><span>62%</span></div>
+            <span class="badge ongoing" style="margin-top:12px;display:inline-block">Ongoing</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-banner banner-orange">✍️</div>
+          <div class="course-body">
+            <div class="course-code">ENG105 · 2 Credits</div>
+            <div class="course-name">Technical Writing</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%;background:var(--accent2)"></div></div>
+            <div class="progress-label"><span>Progress</span><span>100%</span></div>
+            <span class="badge completed" style="margin-top:12px;display:inline-block">Completed</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-banner banner-green">⚡</div>
+          <div class="course-body">
+            <div class="course-code">PHY110 · 3 Credits</div>
+            <div class="course-name">General Physics</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:45%"></div></div>
+            <div class="progress-label"><span>Progress</span><span>45%</span></div>
+            <span class="badge ongoing" style="margin-top:12px;display:inline-block">Ongoing</span>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-banner banner-teal">🧬</div>
+          <div class="course-body">
+            <div class="course-code">BIO101 · 3 Credits</div>
+            <div class="course-name">Cell Biology</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:78%"></div></div>
+            <div class="progress-label"><span>Progress</span><span>78%</span></div>
+            <span class="badge ongoing" style="margin-top:12px;display:inline-block">Ongoing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== EXAM RESULTS PAGE ===================== -->
+    <div class="page" id="page-results">
+      <div class="page-header">
+        <div class="page-title"><i class='bx bx-spreadsheet'></i> Exam Results</div>
+        <p class="page-subtitle">Your full academic performance record</p>
+      </div>
+      <div class="results-summary">
+        <div class="result-stat"><div class="val">3.85</div><div class="lbl">Cumulative GPA</div></div>
+        <div class="result-stat"><div class="val" style="color:var(--accent2)">24</div><div class="lbl">Credits Earned</div></div>
+        <div class="result-stat"><div class="val" style="color:var(--accent4)">3</div><div class="lbl">In Progress</div></div>
+        <div class="result-stat"><div class="val" style="color:var(--accent3)">0</div><div class="lbl">Failed</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span>All Semester Results</span></div>
+        <table class="grade-table">
+          <thead>
+            <tr><th>Code</th><th>Course Name</th><th>Credits</th><th>Grade</th><th>Points</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CS101</td><td>Introduction to Computing</td><td>3</td><td><span class="grade-letter grade-A">A</span></td><td>4.0</td><td><span class="badge completed">Completed</span></td></tr>
+            <tr><td>ENG105</td><td>Technical Writing</td><td>2</td><td><span class="grade-letter grade-B">B+</span></td><td>3.5</td><td><span class="badge completed">Completed</span></td></tr>
+            <tr><td>MTH101</td><td>Pre-Calculus</td><td>3</td><td><span class="grade-letter grade-A">A−</span></td><td>3.7</td><td><span class="badge completed">Completed</span></td></tr>
+            <tr><td>CHM100</td><td>Intro to Chemistry</td><td>2</td><td><span class="grade-letter grade-B">B</span></td><td>3.0</td><td><span class="badge completed">Completed</span></td></tr>
+            <tr><td>MTH202</td><td>Advanced Calculus</td><td>4</td><td><span class="grade-letter">—</span></td><td>—</td><td><span class="badge ongoing">Ongoing</span></td></tr>
+            <tr><td>PHY110</td><td>General Physics</td><td>3</td><td><span class="grade-letter">—</span></td><td>—</td><td><span class="badge ongoing">Ongoing</span></td></tr>
+            <tr><td>BIO101</td><td>Cell Biology</td><td>3</td><td><span class="grade-letter">—</span></td><td>—</td><td><span class="badge ongoing">Ongoing</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===================== SCHEDULE PAGE ===================== -->
+    <div class="page" id="page-schedule">
+      <div class="page-header">
+        <div class="page-title"><i class='bx bx-calendar'></i> Weekly Schedule</div>
+        <p class="page-subtitle">Your class timetable for the current semester</p>
+      </div>
+      <div class="week-nav">
+        <button class="btn btn-outline" id="prevWeek"><i class='bx bx-chevron-left'></i> Prev</button>
+        <span class="week-label" id="weekLabel"></span>
+        <button class="btn btn-outline" id="nextWeek">Next <i class='bx bx-chevron-right'></i></button>
+      </div>
+      <div class="schedule-days">
+        <div class="day-label">Monday</div>
+        <div class="schedule-grid">
+          <div class="schedule-card color-purple">
+            <div class="sc-time"><i class='bx bx-time-five'></i> 8:00 AM – 9:30 AM</div>
+            <div class="sc-title">Introduction to Computing</div>
+            <div class="sc-room"><i class='bx bx-map-pin'></i> Lab 3, Block A</div>
+          </div>
+          <div class="schedule-card color-green">
+            <div class="sc-time"><i class='bx bx-time-five'></i> 11:00 AM – 12:30 PM</div>
+            <div class="sc-title">Technical Writing</div>
+            <div class="sc-room"><i class='bx bx-map-pin'></i> Room 204, Humanities</div>
+          </div>
+        </div>
+        <div class="day-label">Tuesday</div>
+        <div class="schedule-grid">
+          <div class="schedule-card color-orange">
+            <div class="sc-time"><i class='bx bx-time-five'></i> 9:00 AM – 11:00 AM</div>
+            <div class="sc-title">Advanced Calculus</div>
+            <div class="sc-room"><i class='bx bx-map-pin'></i> Math Block, Room 101</div>
+          </div>
+          <div class="schedule-card color-red">
+            <div class="sc-time"><i class='bx bx-time-five'></i> 2:00 PM – 3:30 PM</div>
+            <div class="sc-title">General Physics</div>
+            <div class="sc-room"><i class='bx bx-map-pin'></i> Physics Lab, Block C</div>
+          </div>
+        </div>
+        <div class="day-label">Thursday</div>
+        <div class="schedule-grid">
+          <div class="schedule-card color-purple">
+            <div class="sc-time"><i class='bx bx-time-five'></i> 10:00 AM – 11:30 AM</div>
+            <div class="sc-title">Introduction to Computing (Tutorial)</div>
+            <div class="sc-room"><i class='bx bx-map-pin'></i> Lab 3, Block A</div>
+          </div>
+          <div class="schedule-card color-teal">
+            <div class="sc-time"><i class='bx bx-time-five'></i> 1:00 PM – 2:30 PM</div>
+            <div class="sc-title">Cell Biology</div>
+            <div class="sc-room"><i class='bx bx-map-pin'></i> Science Block, Room 307</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PROFILE PAGE ===================== -->
+    <div class="page" id="page-profile">
+      <div class="page-header">
+        <div class="page-title"><i class='bx bx-user'></i> My Profile</div>
+        <p class="page-subtitle">Manage your personal and academic information</p>
+      </div>
+      <div class="profile-layout">
+        <div class="profile-card">
+          <img src="https://ui-avatars.com/api/?name=John+Doe&background=6c63ff&color=fff&size=160" alt="Avatar"/>
+          <h2>John Doe</h2>
+          <p>Computer Science · Year 2 · Full-time Student</p>
+          <div class="profile-info">
+            <div class="info-item"><label>Student ID</label><span>STU-2024-00412</span></div>
+            <div class="info-item"><label>Email</label><span>john.doe@edu.ac</span></div>
+            <div class="info-item"><label>Phone</label><span>+234 800 000 0001</span></div>
+            <div class="info-item"><label>Department</label><span>Computer Science</span></div>
+            <div class="info-item"><label>Semester</label><span>2nd — 2024/2025</span></div>
+            <div class="info-item"><label>Advisor</label><span>Dr. Aisha Bello</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="editProfileBtn"><i class='bx bx-edit'></i> Edit Profile</button>
+            <button class="btn btn-outline" id="changePassBtn"><i class='bx bx-lock'></i> Change Password</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /main-section -->
+
+  <!-- ===== LOGOUT MODAL ===== -->
+  <div class="modal-overlay" id="logoutModal">
+    <div class="modal">
+      <i class='bx bx-log-out modal-icon'></i>
+      <h3>Logging Out?</h3>
+      <p>Are you sure you want to end your session?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="cancelLogout">Cancel</button>
+        <button class="btn btn-danger" id="confirmLogout">Yes, Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="login.js"></script>
+</body>
+</html>
